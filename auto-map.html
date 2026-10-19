@@ -415,6 +415,7 @@ Reset Filters
 </section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <script>
 
 var map = L.map('map').setView([20, 0], 2);
@@ -515,13 +516,24 @@ fetch("https://docs.google.com/spreadsheets/d/e/2PACX-1vTJnh83mbPcdblXJZsSJv69Jk
 
 .then(csv => {
 
-    const rows = csv.split("\n");
+    const parsed = Papa.parse(csv, {
+        skipEmptyLines: "greedy"
+    });
+
+    const rows = parsed.data;
 
     for(let i = 1; i < rows.length; i++) {
 
-        const cols = rows[i].split(",");
+        const cols = rows[i];
 
-        if(cols.length < 10) continue;
+        if(cols.length < 10) {
+            console.warn(
+                "Row skipped because it has fewer than 10 columns:",
+                i + 1,
+                cols
+            );
+            continue;
+        }
 
         const rank = cols[0];
 const firstName = cols[1];
@@ -570,7 +582,7 @@ const dpaaLink = cols[7];
 const latitude = parseFloat(cols[8]);
 const longitude = parseFloat(cols[9]);
 
-totalRecords++;
+
 
 if(status.toLowerCase().includes("active"))
     activePursuit++;
@@ -589,8 +601,27 @@ if(relativeLocation.toLowerCase() === "yes")
 else
     relativeUnknown++;
         
-        if(isNaN(latitude) || isNaN(longitude))
-            continue;
+       if (
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    longitude < -180 ||
+    longitude > 180
+) {
+    console.warn(
+        "Invalid coordinates:",
+        firstName,
+        lastName,
+        "Latitude:",
+        cols[8],
+        "Longitude:",
+        cols[9]
+    );
+    continue;
+}
+
+totalRecords++;
 
        var markerIcon = greenIcon;
 
