@@ -795,16 +795,13 @@ function searchPerson() {
             " • " +
             person.location;
 
-        resultButton.onclick = function() {
+       resultButton.onclick = function() {
 
-            map.setView(
-                person.marker.getLatLng(),
-                10
-            );
+    markers.zoomToShowLayer(person.marker, function() {
+        person.marker.openPopup();
+    });
 
-            person.marker.openPopup();
-
-        };
+};
 
         resultsBox.appendChild(resultButton);
 
