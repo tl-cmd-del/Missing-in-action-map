@@ -641,6 +641,20 @@ const dpaaLink = cols[7];
 const latitude = parseFloat(cols[8]);
 const longitude = parseFloat(cols[9]);
 
+    const conflictCategories = {
+    "world war ii": "World War II",
+    "korean war": "Korean War",
+    "vietnam war": "Vietnam War",
+    "cold war": "Cold War",
+    "gulf war and libya operations": "Gulf War and Libya Operations"
+};
+
+const conflict =
+    conflictCategories[(cols[10] || "").trim().toLowerCase()]
+    || "Not Specified";
+
+const conflictLower = conflict.toLowerCase();
+
 
 
 if(status.toLowerCase().includes("active"))
@@ -682,6 +696,24 @@ else
 
 totalRecords++;
 
+        if(conflictLower === "world war ii")
+    wwiiCount++;
+
+else if(conflictLower === "korean war")
+    koreanWarCount++;
+
+else if(conflictLower === "vietnam war")
+    vietnamWarCount++;
+
+else if(conflictLower === "cold war")
+    coldWarCount++;
+
+else if(conflictLower === "gulf war and libya operations")
+    gulfWarCount++;
+
+else
+    unspecifiedConflictCount++;
+
        var markerIcon = greenIcon;
 
 if(status.toLowerCase().includes("non-recoverable"))
@@ -706,8 +738,9 @@ var marker = L.marker(
     firstName + " " +
     lastName + "</b><br><br>" +
 
-    "Branch: " + branch + "<br>" +
-    "Status: " + status + "<br>" +
+   "Branch: " + branch + "<br>" +
+"Conflict: " + conflict + "<br>" +
+"Status: " + status + "<br>" +
     "Location: " + location + "<br>" +
     "Relative Location: " +
     relativeLocation + "<br><br>" +
@@ -726,7 +759,8 @@ allMarkers.push({
     marker: marker,
     status: status,
     branch: branch,
-    relativeLocation: relativeLocation
+    relativeLocation: relativeLocation,
+    conflict: conflict
 });
 
         allPeople.push({
@@ -736,6 +770,7 @@ allMarkers.push({
     rank: rank,
     branch: branch,
     location: location,
+    conflict: conflict,
     marker: marker
 });
         
@@ -747,7 +782,7 @@ document.getElementById("missingMembersCount").textContent =
 
 '<div id="showingRecords"></div><br>' +
 
-"<b>Philippines MIA Map</b><br><br>" +
+"<b>Worldwide MIA Map</b><br><br>" +
 
 "Total Records: " + totalRecords + "<br><br>" +
 
@@ -773,7 +808,18 @@ document.getElementById("missingMembersCount").textContent =
 "Navy Reserve: " + navyReserveCount + "<br>" +
 "Merchant Marine: " + merchantMarineCount + "<br>" +
 "Coast Guard: " + coastGuardCount + "<br>" +
-"Civilian: " + civilianCount;
+"Civilian: " + civilianCount +
+
+"<hr>" +
+
+"<b>Conflict Statistics</b><br><br>" +
+
+"World War II: " + wwiiCount + "<br>" +
+"Korean War: " + koreanWarCount + "<br>" +
+"Vietnam War: " + vietnamWarCount + "<br>" +
+"Cold War: " + coldWarCount + "<br>" +
+"Gulf War and Libya Operations: " + gulfWarCount + "<br>" +
+"Not Specified: " + unspecifiedConflictCount;
     
     map.addLayer(markers); 
     document.getElementById("showingRecords").innerHTML =
@@ -921,10 +967,57 @@ document.getElementById("showKnown").checked;
 
 var showUnknown =
 document.getElementById("showUnknown").checked;
+
+var showWWII =
+document.getElementById("showWWII").checked;
+
+var showKoreanWar =
+document.getElementById("showKoreanWar").checked;
+
+var showVietnamWar =
+document.getElementById("showVietnamWar").checked;
+
+var showColdWar =
+document.getElementById("showColdWar").checked;
+
+var showGulfWar =
+document.getElementById("showGulfWar").checked;
+
+var showUnspecifiedConflict =
+document.getElementById("showUnspecifiedConflict").checked;
+        
         
     for(let i = 0; i < allMarkers.length; i++) {
 
         var item = allMarkers[i];
+
+        var conflict = item.conflict.toLowerCase();
+
+var conflictVisible = false;
+
+if(showWWII &&
+   conflict === "world war ii")
+    conflictVisible = true;
+
+if(showKoreanWar &&
+   conflict === "korean war")
+    conflictVisible = true;
+
+if(showVietnamWar &&
+   conflict === "vietnam war")
+    conflictVisible = true;
+
+if(showColdWar &&
+   conflict === "cold war")
+    conflictVisible = true;
+
+if(showGulfWar &&
+   conflict === "gulf war and libya operations")
+    conflictVisible = true;
+
+if(showUnspecifiedConflict &&
+   conflict === "not specified")
+    conflictVisible = true;
 
         var status =
         item.status.toLowerCase();
@@ -1008,7 +1101,8 @@ if(showCivilian &&
         if(
     visible &&
     branchVisible &&
-    relativeVisible
+    relativeVisible &&
+    conflictVisible
 )
 {
     markers.addLayer(item.marker);
@@ -1046,6 +1140,13 @@ function resetFilters() {
     document.getElementById("showKnown").checked = true;
     document.getElementById("showUnknown").checked = true;
 
+    document.getElementById("showWWII").checked = true;
+document.getElementById("showKoreanWar").checked = true;
+document.getElementById("showVietnamWar").checked = true;
+document.getElementById("showColdWar").checked = true;
+document.getElementById("showGulfWar").checked = true;
+document.getElementById("showUnspecifiedConflict").checked = true;
+    
     applyFilters();
 }
         
