@@ -147,8 +147,8 @@ href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.c
     <p>
         This interactive map provides a geographic view of missing
         service members. Use the search bar, filters, and map markers
-        to explore records by name, branch of service, status, and
-        relative location.
+        to explore records by name, branch of service, conflict,
+        location, status, and relative location.
     </p>
 </section>
 
@@ -223,11 +223,17 @@ width:280px;
 <input
 id="searchInput"
 type="text"
-placeholder="Search by name..."
-style="width:180px;">
+placeholder="Search records..."
+style="width:180px;"
+onkeydown="if(event.key === 'Enter') searchPerson()">
 
 <button onclick="searchPerson()">
 Search
+</button>
+
+<button onclick="clearSearch()"
+style="margin-top:5px;width:100%;">
+Clear Search
 </button>
 
 <div id="searchResults"
@@ -831,13 +837,24 @@ totalRecords +
     applyFilters();
 });
 
+function normalizeSearch(text) {
+
+    return String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/['’]/g, "")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+}
+
 function searchPerson() {
 
-    var searchText =
-        document.getElementById("searchInput")
-        .value
-        .toLowerCase()
-        .trim();
+    var searchText = normalizeSearch(
+        document.getElementById("searchInput").value
+    );
 
     var resultsBox =
         document.getElementById("searchResults");
@@ -848,31 +865,44 @@ function searchPerson() {
         return;
     }
 
+    var searchWords = searchText.split(" ");
+
     var results = allPeople.filter(function(person) {
 
-        var firstName =
-            person.firstName.toLowerCase();
+        if(!markers.hasLayer(person.marker)) {
+            return false;
+        }
 
-        var lastName =
-            person.lastName.toLowerCase();
-
-        var fullName =
-            person.fullName.toLowerCase();
-
-        return (
-            firstName.includes(searchText) ||
-            lastName.includes(searchText) ||
-            fullName.includes(searchText)
+        var searchableText = normalizeSearch(
+            person.firstName + " " +
+            person.lastName + " " +
+            person.branch + " " +
+            person.location + " " +
+            person.conflict
         );
+
+        var searchableWords =
+            searchableText.split(" ");
+
+        return searchWords.every(function(word) {
+
+            return searchableWords.some(function(value) {
+                return value.startsWith(word);
+            });
+
+        });
 
     });
 
     if(results.length === 0) {
 
         resultsBox.innerHTML =
-            "<div style='padding:8px;'>No service members found.</div>";
+            "<div style='padding:8px;'>" +
+            "No matching service members found." +
+            "</div>";
 
         return;
+
     }
 
     resultsBox.innerHTML =
@@ -891,28 +921,58 @@ function searchPerson() {
         resultButton.style.padding = "8px";
         resultButton.style.cursor = "pointer";
 
-        resultButton.innerHTML =
-            "<b>" +
-            person.rank + " " +
-            person.fullName +
-            "</b><br>" +
-            person.branch +
-            " • " +
-            person.location;
+        var nameLine = document.createElement("b");
 
-       resultButton.onclick = function() {
+        nameLine.textContent =
+            person.rank + " " + person.fullName;
 
-    markers.zoomToShowLayer(person.marker, function() {
-        person.marker.openPopup();
-    });
+        resultButton.appendChild(nameLine);
 
-};
+        resultButton.appendChild(
+            document.createElement("br")
+        );
+
+        resultButton.appendChild(
+            document.createTextNode(
+                person.branch + " • " +
+                person.conflict
+            )
+        );
+
+        resultButton.appendChild(
+            document.createElement("br")
+        );
+
+        resultButton.appendChild(
+            document.createTextNode(person.location)
+        );
+
+        resultButton.onclick = function() {
+
+            markers.zoomToShowLayer(
+                person.marker,
+                function() {
+                    person.marker.openPopup();
+                }
+            );
+
+        };
 
         resultsBox.appendChild(resultButton);
 
     });
 
-}  
+}
+
+function clearSearch() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("searchResults").innerHTML = "";
+
+    map.closePopup();
+
+} 
 
     function applyFilters() {
 
@@ -1116,7 +1176,12 @@ visibleRecords +
 " of " +
 totalRecords +
 " Records";
-    }
+
+if(document.getElementById("searchInput").value.trim() !== "") {
+    searchPerson();
+}
+
+}
         
         
 function resetFilters() {
