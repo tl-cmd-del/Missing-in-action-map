@@ -335,7 +335,108 @@ html {
     }
 }
 
-    
+ 
+/* Memorial website colors and typography */
+
+:root {
+    --navy: #142238;
+    --gold: #c5a66b;
+    --ivory: #f5f3ed;
+    --white: #ffffff;
+    --text: #1f2937;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+}
+
+#intro {
+    padding: 40px 20px;
+}
+
+#intro h2 {
+    font-size: 32px;
+}
+
+#intro p {
+    color: #4b5563;
+    line-height: 1.8;
+}
+
+.statCard {
+    background: var(--white);
+    border-top: 4px solid var(--gold);
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(20,34,56,0.10);
+}
+
+.statCard strong {
+    color: var(--navy);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+}
+
+.statCard span {
+    color: #4b5563;
+}
+
+#mapSection {
+    border: 1px solid #ded8cb;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(20,34,56,0.12);
+}
+
+#filterBox,
+#statsBox,
+#searchBox {
+    color: var(--text);
+    border: 1px solid #ded8cb;
+}
+
+#filterBox button,
+#statsBox button,
+#searchBox button {
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+#filterBox button:hover,
+#statsBox button:hover,
+#searchBox button:hover {
+    background: #304762;
+}
+
+#filterBox input[type="checkbox"] {
+    accent-color: var(--navy);
+}
+
+#searchInput {
+    border: 1px solid #c8c8c8;
+    border-radius: 4px;
+    padding: 5px;
+}
+
+#searchResults button {
+    background: #f5f3ed;
+    color: var(--navy);
+    border: 1px solid #ded8cb;
+}
+
+#searchResults button:hover {
+    background: #e8e0cf;
+}
+   
 </style>
 
 <link rel="stylesheet"
