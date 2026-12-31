@@ -1,1 +1,78 @@
 
+name: Update DPAA Missing Total
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-dpaa:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Python packages
+        run: pip install requests beautifulsoup4
+
+      - name: Retrieve official DPAA total
+        run: |
+          python - <<'PY'
+          import requests
+          import re
+          import json
+          from bs4 import BeautifulSoup
+          from datetime import datetime, timezone
+
+          url = "https://dpaa-mil.sites.crmforce.mil/dpaaOurMissing"
+
+          response = requests.get(url, timeout=60)
+          response.raise_for_status()
+
+          soup = BeautifulSoup(response.text, "html.parser")
+          text = soup.get_text(" ", strip=True)
+
+          match = re.search(
+              r"Total\s+Missing\b.*?Unaccounted\s+For\s*([\d,]+)",
+              text,
+              re.IGNORECASE
+          )
+
+          if not match:
+              raise Exception("DPAA total could not be found.")
+
+          total = int(match.group(1).replace(",", ""))
+
+          if not 10000 <= total <= 100000:
+              raise Exception("Unexpected DPAA total.")
+
+          data = {
+              "total": total,
+              "source": url,
+              "lastUpdated": datetime.now(timezone.utc).isoformat()
+          }
+
+          with open("dpaa-total.json", "w") as file:
+              json.dump(data, file, indent=2)
+
+          print(f"Official DPAA total: {total}")
+          PY
+
+      - name: Save updated total
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dpaa-total.json
+
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Update official DPAA missing total"
+            git push
+          fi
+
