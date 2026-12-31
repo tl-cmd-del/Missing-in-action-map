@@ -141,6 +141,77 @@ html, body {
     width: 100%;
     border-radius: 8px;
 }
+    
+/* Compact map controls */
+
+#filterBox,
+#statsBox {
+    box-sizing: border-box;
+    padding: 8px !important;
+    font-size: 13px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
+}
+
+#filterBox {
+    width: 210px;
+    max-height: 620px !important;
+    top: 95px !important;
+    overflow-y: auto;
+}
+
+#statsBox {
+    width: 220px;
+    max-height: 680px;
+    overflow-y: auto;
+}
+
+#filterBox hr,
+#statsBox hr {
+    margin: 6px 0;
+}
+
+#filterBox input[type="checkbox"] {
+    margin: 2px 4px 2px 0;
+    vertical-align: middle;
+}
+
+#filterBox button,
+#statsBox button {
+    font-size: 12px;
+}
+
+/* Move search box to the right */
+
+#searchBox {
+    left: 240px !important;
+    box-sizing: border-box;
+    width: 300px !important;
+    padding: 8px !important;
+}
+
+/* Smaller screen adjustments */
+
+@media (max-width: 800px) {
+    #searchBox {
+        left: 55px !important;
+        width: calc(100% - 75px) !important;
+        z-index: 1001 !important;
+    }
+
+    #searchInput {
+        width: 65% !important;
+    }
+
+    #filterBox,
+    #statsBox {
+        top: 105px !important;
+        width: 43%;
+        max-height: 550px !important;
+        font-size: 12px;
+    }
+}
+
 </style>
 
 <link rel="stylesheet"
