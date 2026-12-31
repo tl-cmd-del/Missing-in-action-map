@@ -906,12 +906,13 @@ allMarkers.push({
 
 "<b>Conflict Statistics</b><br><br>" +
 
+
 "World War II: " + wwiiCount + "<br>" +
 "Korean War: " + koreanWarCount + "<br>" +
 "Vietnam War: " + vietnamWarCount + "<br>" +
 "Cold War: " + coldWarCount + "<br>" +
-"Gulf War and Libya Operations: " + gulfWarCount + "<br>" +
-"Not Specified: " + unspecifiedConflictCount;
+"Gulf War and Libya Operations: " + gulfWarCount;
+  
     
     map.addLayer(markers); 
     document.getElementById("showingRecords").innerHTML =
@@ -1129,8 +1130,6 @@ document.getElementById("showColdWar").checked;
 var showGulfWar =
 document.getElementById("showGulfWar").checked;
 
-var showUnspecifiedConflict =
-document.getElementById("showUnspecifiedConflict").checked;
         
         
     for(let i = 0; i < allMarkers.length; i++) {
@@ -1161,9 +1160,15 @@ if(showGulfWar &&
    conflict === "gulf war and libya operations")
     conflictVisible = true;
 
-if(showUnspecifiedConflict &&
-   conflict === "not specified")
+
+if(conflict === "not specified" &&
+   showWWII &&
+   showKoreanWar &&
+   showVietnamWar &&
+   showColdWar &&
+   showGulfWar)
     conflictVisible = true;
+  
 
         var status =
         item.status.toLowerCase();
@@ -1296,7 +1301,6 @@ document.getElementById("showKoreanWar").checked = true;
 document.getElementById("showVietnamWar").checked = true;
 document.getElementById("showColdWar").checked = true;
 document.getElementById("showGulfWar").checked = true;
-document.getElementById("showUnspecifiedConflict").checked = true;
     
     applyFilters();
 }
