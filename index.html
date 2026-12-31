@@ -212,6 +212,130 @@ html, body {
     }
 }
 
+    
+/* Memorial website navigation and header */
+
+html {
+    scroll-behavior: smooth;
+}
+
+#siteNavigation {
+    background: #101d30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px 5%;
+    border-bottom: 1px solid #c5a66b;
+}
+
+.siteLogo {
+    color: #d4bb83;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.navLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.navLinks a {
+    color: white;
+    font-size: 15px;
+    text-decoration: none;
+}
+
+.navLinks a:hover {
+    color: #d4bb83;
+}
+
+#siteHeader {
+    background: linear-gradient(
+        135deg, #101d30, #243b55
+    );
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.memorialLabel {
+    color: #d4bb83;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+#siteHeader h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 5vw, 54px);
+    line-height: 1.2;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.goldDivider {
+    width: 80px;
+    height: 2px;
+    background: #c5a66b;
+    margin: 25px auto;
+}
+
+#siteHeader p {
+    max-width: 750px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #e1e5eb;
+}
+
+.exploreButton {
+    display: inline-block;
+    background: #c5a66b;
+    color: #142238;
+    padding: 14px 24px;
+    margin-top: 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.exploreButton:hover {
+    background: #e0c78e;
+}
+
+@media (max-width: 600px) {
+    #siteNavigation {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .navLinks {
+        justify-content: center;
+        gap: 18px;
+    }
+
+    #siteHeader {
+        padding: 50px 15px;
+    }
+
+    .memorialLabel {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    #siteHeader p {
+        font-size: 16px;
+    }
+}
+
+    
 </style>
 
 <link rel="stylesheet"
@@ -223,14 +347,46 @@ href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.c
 
 <body>
 
-    <header id="siteHeader">
-    <h1>MISSING IN ACTION AROUND THE WORLD</h1>
+    
+<nav id="siteNavigation">
+
+    <a class="siteLogo" href="#siteHeader">
+        MISSING IN ACTION
+    </a>
+
+    <div class="navLinks">
+        <a href="#mapSection">Map</a>
+        <a href="#intro">About</a>
+        <a href="#sources">Sources</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+</nav>
+
+<header id="siteHeader">
+
+    <div class="memorialLabel">
+        REMEMBERING THE UNACCOUNTED FOR
+    </div>
+
+    <h1>
+        MISSING IN ACTION<br>
+        AROUND THE WORLD
+    </h1>
+
+    <div class="goldDivider"></div>
 
     <p>
-        An interactive map documenting missing U.S. service members
-        and their known or relative locations around the world.
+        Documenting the locations and preserving
+        the history of America's missing service members.
     </p>
+
+    <a class="exploreButton" href="#mapSection">
+        Explore the Interactive Map
+    </a>
+
 </header>
+
 
 <section id="intro">
     <h2>About the Map</h2>
