@@ -481,6 +481,130 @@ h2, h3 {
 }
 
     
+/* Project information and map guide */
+
+.informationSection {
+    max-width: 1100px !important;
+    margin: 0 auto;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.informationSection h2 {
+    font-size: 34px;
+    color: var(--navy);
+    margin: 0;
+}
+
+.informationSection > p {
+    max-width: 850px;
+    margin: 15px auto;
+    line-height: 1.8;
+    color: #4b5563;
+}
+
+.informationGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.informationCard {
+    background: white;
+    border: 1px solid #ded8cb;
+    border-top: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 25px;
+    text-align: left;
+    box-shadow: 0 3px 12px rgba(20,34,56,0.08);
+}
+
+.informationCard h3 {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.informationCard h4 {
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.informationCard p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4b5563;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    font-size: 16px;
+}
+
+.legendDot {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legendDot.green {
+    background: #29963b;
+}
+
+.legendDot.black {
+    background: #222222;
+}
+
+.legendDot.yellow {
+    background: #e4bc21;
+}
+
+.legendDot.orange {
+    background: #ed8925;
+}
+
+.legendDot.red {
+    background: #d83a3a;
+}
+
+.smallNote {
+    font-size: 13px !important;
+    font-style: italic;
+    color: #667085 !important;
+    margin-top: 20px;
+}
+
+.mapGuide {
+    margin-top: 20px;
+}
+
+.mapGuide li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+
+    .informationGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .informationSection h2 {
+        font-size: 28px;
+    }
+
+    .informationCard {
+        padding: 20px;
+    }
+}
+
+    
 </style>
 
 <link rel="stylesheet"
@@ -857,16 +981,111 @@ Reset Filters
     
 <div id="map"></div>
 </section>
-    <section id="intro">
-    <h2>About the Map</h2>
+    
+<section id="intro" class="informationSection">
+
+    <h2>About the Project</h2>
+
+    <div class="goldDivider"></div>
 
     <p>
-        This interactive map provides a geographic view of missing
-        service members. Use the search bar, filters, and map markers
-        to explore records by name, branch of service, conflict,
-        location, status, and relative location.
+        Missing in Action Around the World is an independent
+        historical mapping project dedicated to documenting
+        and remembering America's missing service members.
     </p>
+
+    <p>
+        The project brings publicly available records and
+        geographic research together in an interactive map,
+        helping visitors explore the history and locations
+        associated with missing personnel across multiple
+        conflicts.
+    </p>
+
+    <div class="informationGrid">
+
+        <div class="informationCard">
+
+            <h3>Map Marker Guide</h3>
+
+            <div class="legendItem">
+                <span class="legendDot green"></span>
+                Active Pursuit
+            </div>
+
+            <div class="legendItem">
+                <span class="legendDot black"></span>
+                Non-Recoverable
+            </div>
+
+            <div class="legendItem">
+                <span class="legendDot yellow"></span>
+                Deferred
+            </div>
+
+            <div class="legendItem">
+                <span class="legendDot orange"></span>
+                Under Review
+            </div>
+
+            <div class="legendItem">
+                <span class="legendDot red"></span>
+                Relative Location Unknown
+            </div>
+
+            <p class="smallNote">
+                Red markers take priority over status colors
+                when the relative location is unknown.
+            </p>
+
+        </div>
+
+        <div class="informationCard">
+
+            <h3>Understanding Locations</h3>
+
+            <h4>Relative Location Known</h4>
+
+            <p>
+                Available information identifies a general
+                or approximate geographic location associated
+                with the missing individual.
+            </p>
+
+            <h4>Relative Location Unknown</h4>
+
+            <p>
+                Available information does not establish
+                a sufficiently specific geographic location.
+                These markers may represent broader areas.
+            </p>
+
+            <p class="smallNote">
+                Map markers do not necessarily represent
+                exact loss or recovery locations.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="informationCard mapGuide">
+
+        <h3>How to Use the Map</h3>
+
+        <ul>
+            <li>Search by name, initials, location, branch or conflict.</li>
+            <li>Use filters to narrow down displayed records.</li>
+            <li>Select a map marker to view individual information.</li>
+            <li>Select a marker cluster to explore grouped records.</li>
+            <li>Switch between satellite and street maps.</li>
+            <li>Open official DPAA profiles when available.</li>
+        </ul>
+
+    </div>
+
 </section>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
