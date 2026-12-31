@@ -604,7 +604,59 @@ h2, h3 {
     }
 }
 
-    
+  
+/* Sources and research methodology */
+
+.resourceCard {
+    margin-top: 20px;
+}
+
+.resourceLink {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.resourceLink:hover {
+    background: #304762;
+}
+
+.resourceList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.resourceList a {
+    display: block;
+    padding: 15px;
+    background: var(--ivory);
+    color: var(--navy);
+    border: 1px solid #ded8cb;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+.resourceList a:hover {
+    background: #e8e0cf;
+    border-color: var(--gold);
+}
+
+@media (max-width: 700px) {
+    .resourceList {
+        grid-template-columns: 1fr;
+    }
+}
+  
 </style>
 
 <link rel="stylesheet"
@@ -1081,6 +1133,149 @@ Reset Filters
             <li>Switch between satellite and street maps.</li>
             <li>Open official DPAA profiles when available.</li>
         </ul>
+
+    </div>
+
+</section>
+
+<section id="sources" class="informationSection">
+
+    <h2>Sources &amp; Research Methodology</h2>
+
+    <div class="goldDivider"></div>
+
+    <p>
+        This project combines publicly available missing
+        personnel records with geographic research to
+        document locations associated with America's
+        missing service members.
+    </p>
+
+    <div class="informationGrid">
+
+        <div class="informationCard">
+
+            <h3>Official DPAA Records</h3>
+
+            <p>
+                The Defense POW/MIA Accounting Agency
+                (DPAA) serves as the primary source of
+                missing personnel information used in
+                this project.
+            </p>
+
+            <p>
+                Available records provide information
+                including names, ranks, branches of
+                service, conflicts, case statuses,
+                and locations associated with missing
+                personnel.
+            </p>
+
+            <a class="resourceLink"
+               href="https://dpaa-mil.sites.crmforce.mil/dpaaOurMissing"
+               target="_blank" rel="noopener noreferrer">
+                Explore Official DPAA Records
+            </a>
+
+        </div>
+
+        <div class="informationCard">
+
+            <h3>Geographic Research</h3>
+
+            <p>
+                Geographic research is used to associate
+                historical location descriptions with
+                modern map coordinates.
+            </p>
+
+            <p>
+                Locations may include towns, islands,
+                historical battlefields, former military
+                installations, bodies of water, and
+                broader geographic regions.
+            </p>
+
+        </div>
+
+        <div class="informationCard">
+
+            <h3>Data Collection</h3>
+
+            <p>
+                Individual records are organized into
+                a database containing personnel information,
+                geographic coordinates, conflict categories,
+                and available official DPAA profile links.
+            </p>
+
+            <p>
+                The interactive map automatically loads
+                records from this database as it is updated.
+            </p>
+
+        </div>
+
+        <div class="informationCard">
+
+            <h3>Accuracy &amp; Limitations</h3>
+
+            <p>
+                Historical records may contain incomplete,
+                uncertain, or conflicting information.
+                Geographic names and boundaries may also
+                have changed over time.
+            </p>
+
+            <p>
+                Map markers should not be interpreted as
+                confirmed locations of remains or official
+                recovery sites.
+            </p>
+
+            <p>
+                This project is an independent research
+                resource and is not an official government
+                database.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="informationCard resourceCard">
+
+        <h3>Primary Sources &amp; Mapping Resources</h3>
+
+        <div class="resourceList">
+
+            <a href="https://dpaa-mil.sites.crmforce.mil/dpaaOurMissing"
+               target="_blank" rel="noopener noreferrer">
+                DPAA — Our Missing
+            </a>
+
+            <a href="https://www.dpaa.mil/"
+               target="_blank" rel="noopener noreferrer">
+                Defense POW/MIA Accounting Agency
+            </a>
+
+            <a href="https://www.openstreetmap.org/"
+               target="_blank" rel="noopener noreferrer">
+                OpenStreetMap
+            </a>
+
+            <a href="https://www.esri.com/"
+               target="_blank" rel="noopener noreferrer">
+                Esri — Satellite Imagery
+            </a>
+
+            <a href="https://leafletjs.com/"
+               target="_blank" rel="noopener noreferrer">
+                Leaflet — Interactive Mapping
+            </a>
+
+        </div>
 
     </div>
 
