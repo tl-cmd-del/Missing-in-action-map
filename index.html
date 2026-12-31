@@ -960,24 +960,46 @@ function searchPerson() {
             return false;
         }
 
-        var searchableText = normalizeSearch(
-            person.firstName + " " +
-            person.lastName + " " +
-            person.branch + " " +
-            person.location + " " +
-            person.conflict
-        );
+       
+var nameWords = normalizeSearch(
+    person.firstName + " " +
+    person.lastName
+).split(" ").filter(Boolean);
 
-        var searchableWords =
-            searchableText.split(" ");
+var searchableWords = normalizeSearch(
+    person.firstName + " " +
+    person.lastName + " " +
+    person.branch + " " +
+    person.location + " " +
+    person.conflict
+).split(" ");
 
-        return searchWords.every(function(word) {
+var availableInitials = nameWords.map(function(name) {
+    return name.charAt(0);
+});
 
-            return searchableWords.some(function(value) {
-                return value.startsWith(word);
-            });
+return searchWords.every(function(word) {
 
-        });
+    // Single letters only match name initials
+    if (/^[a-z]$/.test(word)) {
+
+        var index = availableInitials.indexOf(word);
+
+        if (index === -1) {
+            return false;
+        }
+
+        availableInitials.splice(index, 1);
+        return true;
+    }
+
+    // Longer words search the existing record fields
+    return searchableWords.some(function(value) {
+        return value.startsWith(word);
+    });
+
+});
+
 
     });
 
