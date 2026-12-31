@@ -502,8 +502,10 @@ var baseMaps = {
     "Street Map": streetMap
 };
 
-L.control.layers(baseMaps).addTo(map);
-
+L.control.layers(baseMaps, null, {
+    position: 'bottomleft'
+}).addTo(map);
+    
 var greenIcon = new L.Icon({
     iconUrl:'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-green.png',
     shadowUrl:'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
